@@ -26,13 +26,9 @@ _Virtual_ provides support for 18 distinct entity platforms:
 
 ---
 
-> ### ⚠️ Virtual `v0.10.0-beta` Notice
+> ### 🚀 Virtual `v0.10.0`
 >
-> **Virtual v0.10 modernizes the integration with native Home Assistant entity models, an interactive web-based Visual Device Editor, and non-blocking asynchronous state storage.**
->
-> **This is an active beta release — community testing and feedback are welcome!**
->
-> If you encounter issues, regressions, or unexpected behavior, please [open a GitHub issue](https://github.com/twrecked/hass-virtual/issues).
+> **Virtual v0.10 modernizes the integration with native Home Assistant entity models, an interactive web-based Visual Device Editor, 18 supported entity platforms, and non-blocking asynchronous state storage.**
 >
 > Legacy `0.9.x` documentation is archived in [docs/README_v9.md](docs/README_v9.md), and `0.8.x` documentation is in [version-0.8.x](https://github.com/twrecked/hass-virtual/tree/version-0.8.x#readme).
 
@@ -42,6 +38,7 @@ _Virtual_ provides support for 18 distinct entity platforms:
 
 - [Introduction](#introduction)
 - [What's New in v0.10](#whats-new-in-v010)
+- [Breaking Changes & Migration from v0.9](#breaking-changes--migration-from-v09)
 - [Installing the Integration](#installing-the-integration)
   - [HACS (Recommended)](#hacs-recommended)
   - [Manual Installation](#manual-installation)
@@ -70,6 +67,7 @@ _Virtual_ provides support for 18 distinct entity platforms:
   - [Fans](#fans)
   - [Covers](#covers)
   - [Valves](#valves)
+  - [Sirens](#sirens)
   - [Device Trackers](#device-trackers)
 - [Physics Simulation Engines](#physics-simulation-engines-simulations)
 - [Legacy YAML Configuration](#legacy-yaml-configuration)
@@ -114,6 +112,41 @@ All entity states are maintained in-memory and can persist cleanly across Home A
    - Entities now directly inherit from core entity classes (`NumberEntity`, `SensorEntity`), eliminating threadpool worker overhead.
    - State persistence and storage use Home Assistant's managed non-blocking `Store` helper and async executor, eliminating the external `aiofiles` dependency.
    - Full modern typing (`from __future__ import annotations`), unified global device-class units, and hardened state restoration against null or invalid values across restarts.
+
+---
+
+# Breaking Changes & Migration from v0.9
+
+Virtual v0.10 introduces architectural modernizations to fully align with modern Home Assistant standards:
+
+### 1. ADR-0007 Entity Naming Architecture
+* **Change**: Entities now implement Home Assistant's standard entity naming model (`_attr_has_entity_name = True`).
+* **Details**:
+  * **Primary Entities**: For devices representing a single primary feature (e.g. dimmer light, switch, lock), omit `name`. Home Assistant uses the parent device name as the entity's friendly name without stuttering or repetition. The default entity ID is `{domain}.{device_slug}`.
+  * **Multi-Entity Sub-Entities**: For secondary entities, supply concise names (e.g., `name: Battery`, `name: Motion`, `name: Power`). Home Assistant formats display names as `<Device Name> <Entity Name>` and generates default entity IDs as `{domain}.{device_slug}_{entity_slug}`.
+  * **Prefix Stripping**: Legacy configurations that still include the device name in the child entity name (e.g. `name: "Front Door Lock Battery"` on device `Front Door Lock`) have the redundant prefix stripped cleanly.
+* **Migration**:
+  * Existing entity unique IDs are preserved in `BlendedCfg` to maintain entity registry settings, dashboard card links, and history across upgrades.
+  * When creating new devices in YAML or via the Visual Device Editor, use concise sub-entity names and omit `name` on primary entities. If automations or scripts target hardcoded entity IDs for newly added devices, verify that they reflect `{domain}.{device_slug}_{entity_slug}`.
+
+### 2. Base Entity Properties in `extra_state_attributes`
+* **Change**: Native entity properties (`brightness`, `color_mode`, `is_on`, `temperature`, `unit_of_measurement`, `device_class`) are no longer duplicated inside `extra_state_attributes`.
+* **Details**: Entities now inherit directly from Home Assistant core entity classes (`SensorEntity`, `NumberEntity`, etc.).
+* **Migration**: Standard Home Assistant property access (e.g. `states('light.living_room')` or `state_attr('light.living_room', 'brightness')`) continues to work natively. If custom automations or templates directly parsed raw dictionary keys inside attributes for duplicated values, update them to standard entity state or attribute calls.
+
+### 3. Temperature Unit Standardization
+* **Change**: Temperature units strictly require standard unit representations (`UnitOfTemperature.CELSIUS` / `'°C'`).
+* **Migration**: Legacy units like `"C"`, `"c"`, or `"Â°C"` are auto-healed on startup and state restore, but YAML definitions should be updated to `'°C'`.
+
+### 4. Solar Simulation Battery Power Polarity
+* **Change**: In the solar inverter simulation, battery power flow polarity follows Home Assistant's Energy Dashboard convention:
+  * **Negative Watts (`< 0`)**: Charging (consuming power into battery storage).
+  * **Positive Watts (`> 0`)**: Discharging (supplying power from battery storage to house/grid).
+* **Migration**: If automations or templates were created during early v0.10 alphas assuming inverted power polarity, flip the sign.
+
+### 5. Asynchronous Storage Architecture
+* **Change**: The external `aiofiles` dependency has been removed. Device tracker persistence now uses Home Assistant's managed non-blocking `Store` helper in `.storage/`.
+* **Migration**: No action required; data is managed automatically.
 
 ---
 
@@ -900,6 +933,33 @@ Garden Irrigation Valve:
 ```
 
 *Controllable via native `valve.open_valve`, `valve.close_valve`, `valve.stop_valve`, and `valve.set_valve_position` services.*
+
+---
+
+### Sirens
+
+Simulates alarm sirens and warning chimes with optional auto-off durations, tone selection, and volume controls.
+
+```yaml
+Security Siren:
+  - platform: siren
+    initial_value: 'off'
+    duration: 30
+    mode: automatic
+    support_volume_set: true
+    initial_volume: 0.8
+    available_tones:
+      - fire
+      - burglar
+      - chime
+```
+
+* `duration`: Positive integer; auto-off duration in seconds. When `0` (or omitted), the siren operates in manual mode and stays on until explicitly turned off. When `> 0`, turning the siren on automatically schedules an auto-off timer.
+* `mode`: Operating mode: `manual`, `automatic`, or `auto`.
+* `support_volume_set`: Boolean; enables volume adjustment (`siren.turn_on` with `volume_level`).
+* `initial_volume`: Float between `0.0` and `1.0` (default `1.0`).
+* `available_tones`: List or dictionary of supported tone names/IDs for tone selection.
+* *Controllable via native `siren.turn_on`, `siren.turn_off`, and `siren.toggle` services.*
 
 ---
 

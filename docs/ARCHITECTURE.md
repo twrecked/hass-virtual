@@ -110,8 +110,8 @@ All virtual entities inherit from `VirtualEntity`, which derives from Home Assis
 
 ## 5. Supported Platforms & Simulation Engines
 
-`hass-virtual` supports **17 Home Assistant entity platforms**:
-* **Actuators & Controls**: `switch`, `light`, `cover`, `valve`, `fan`, `lock`, `climate`
+`hass-virtual` supports **18 Home Assistant entity platforms**:
+* **Actuators & Controls**: `switch`, `light`, `cover`, `valve`, `fan`, `lock`, `climate`, `siren`
 * **Sensors & Trackers**: `sensor`, `binary_sensor`, `device_tracker`
 * **User Inputs & Media**: `button`, `number`, `select`, `text`, `media_player`, `camera`, `alarm_control_panel`
 

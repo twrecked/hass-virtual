@@ -1,3 +1,14 @@
+0.10.0:
+  General Availability release — move out of beta.
+  Support 18 virtual device platforms with native Home Assistant entity inheritance and typing.
+  Adopt Home Assistant ADR-0007 entity naming architecture with primary and sub-entity resolution.
+  Interactive web-based Visual Device Editor companion with one-click webhook configuration sync.
+  Physics simulation engines: Solar Inverter & Energy Hub and Closed-Loop Thermal House HVAC.
+  Simulated appliance load profiling and automatic energy accumulation for Home Assistant Energy Dashboard.
+  Battery drain simulation with companion low-battery binary sensor tracking.
+  Virtual siren platform with manual and timed auto-off modes, tone selection, and volume controls.
+  Eliminate aiofiles dependency and migrate device tracker persistence to Home Assistant Store.
+  Harden state restoration and attribute cleanliness across Home Assistant restarts.
 0.10.0-beta.1:
   Add virtual siren platform supporting manual control, automatic auto-off duration timeouts, tone selection, and volume configuration.
   Fix linked entity candidate resolution (_resolve_switch_id, _resolve_sensor_id) to prevent duplicate device slug insertion when the target matches the parent device.
