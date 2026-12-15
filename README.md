@@ -26,7 +26,7 @@ _Virtual_ provides support for 18 distinct entity platforms:
 
 ---
 
-> ### 🚀 Virtual `v0.10.0`
+> ### 🚀 Virtual `v0.10.1`
 >
 > **Virtual v0.10 modernizes the integration with native Home Assistant entity models, an interactive web-based Visual Device Editor, 18 supported entity platforms, and non-blocking asynchronous state storage.**
 >
