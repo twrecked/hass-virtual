@@ -1,3 +1,6 @@
+0.10.1:
+  Add Basque (eu) and Spanish (es) translations for integration configuration, options, and services.
+
 0.10.0:
   General Availability release — move out of beta.
   Support 18 virtual device platforms with native Home Assistant entity inheritance and typing.
