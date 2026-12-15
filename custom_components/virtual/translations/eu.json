@@ -1,0 +1,250 @@
+{
+  "title": "Gailu birtualak",
+  "config": {
+    "error": {
+      "group_name_used": "Talde-izen hori erabiltzen da dagoeneko, saiatu beste batekin.",
+      "file_name_used": "Fitxategi-izen hori erabiltzen da dagoeneko, saiatu beste batekin."
+    },
+    "step": {
+      "user": {
+        "title": "Datu-base birtuala",
+        "description": "Idatzi taldearen izena eta gailu birtualak dituen fitxategi baten bidea. Ez badago, fitxategi huts bat sortuko da..",
+        "data": {
+          "group_name": "Taldea",
+          "file_name": "Fitxategia"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Gailu birtualen editorea",
+        "description": "Egin klik beheko estekan **{group_name}** taldearen gailu-editore bisuala fitxa berri batean irekitzeko:\n\n[**Ireki gailu birtualen editorea**]({builder_url})\n\nKonfigurazio-fitxategia: `{file_name}`\n\nAmaitzean, egin klik editoreko **Save & Return** botoian, eta, ondoren, egin klik beheko **Bidali** botoian elkarrizketa-koadro hau ixteko.",
+        "data": {
+          "editor_url": "Editorearen URLa"
+        }
+      }
+    }
+  },
+  "services": {
+    "turn_on": {
+      "name": "Piztu",
+      "description": "Sentsore bitar bat pizten du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        },
+        "duration": {
+          "name": "Iraupena",
+          "description": "Aukerako iraupena segundotan, itzalita egoerara berrezarri aurretik."
+        }
+      }
+    },
+    "turn_off": {
+      "name": "Itzali",
+      "description": "Sentsore bitar bat itzaltzen du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        }
+      }
+    },
+    "toggle": {
+      "name": "Txandakatu",
+      "description": "Sentsore bitar bat txandakatzen du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        }
+      }
+    },
+    "set": {
+      "name": "Ezarri",
+      "description": "Sentsore baten balioa ezartzen du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        },
+        "value": {
+          "name": "Balioa",
+          "description": "Egoerari ezarri beharreko balioa."
+        }
+      }
+    },
+    "set_available": {
+      "name": "Ezarri erabilgarritasuna",
+      "description": "Entitate baten erabilgarritasuna ezartzen du.",
+      "fields": {
+        "value": {
+          "name": "Balioa",
+          "description": "Entitatea erabilgarri dagoen ala ez."
+        }
+      }
+    },
+    "move": {
+      "name": "Mugitu",
+      "description": "Gailuen jarraipen-entitate bat kokapen berri batera mugitzen du.",
+      "fields": {
+        "location": {
+          "name": "Kokapena",
+          "description": "Gailuen jarraipen-entitatea zein kokapen izendatutara mugitu."
+        },
+        "gps": {
+          "name": "GPS",
+          "description": "Gailuen jarraipen-entitatea zein koordenatutara mugitu."
+        },
+        "gps_accuracy": {
+          "name": "GPS zehaztasuna",
+          "description": "GPS koordenatuen zehaztasuna."
+        }
+      }
+    },
+    "set_current_temperature": {
+      "name": "Ezarri uneko tenperatura",
+      "description": "Klimatizazio-entitate birtual baten uneko giro-tenperatura ezartzen du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko klimatizazio-entitateen izenak"
+        },
+        "temperature": {
+          "name": "Tenperatura",
+          "description": "Uneko giro-tenperatura."
+        }
+      }
+    },
+    "set_image_url": {
+      "name": "Ezarri irudiaren URLa",
+      "description": "Kamera birtual baten irudiaren URLa edo tokiko fitxategi-bidea ezartzen du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        },
+        "image_url": {
+          "name": "Irudiaren URLa",
+          "description": "Kameraren snapshot irudiaren URLa edo tokiko fitxategi-bidea."
+        }
+      }
+    },
+    "set_stream_url": {
+      "name": "Ezarri transmisioaren URLa",
+      "description": "Kamera birtual baten transmisio-URLa ezartzen du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        },
+        "stream_url": {
+          "name": "Transmisio-URLa",
+          "description": "Kameraren HLS, RTSP edo HTTP transmisio-URLa."
+        }
+      }
+    },
+    "set_load": {
+      "name": "Ezarri karga simulatua",
+      "description": "Etxetresna simulatu baten potentzia-sentsorearen karga-egoera edo kontsumitutako potentzia ezartzen du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        },
+        "state": {
+          "name": "Karga-egoera",
+          "description": "Etxetresnaren funtzionamendu-egoera (active, standby, off edo auto)."
+        },
+        "power": {
+          "name": "Potentzia",
+          "description": "Kalkulatutako potentziaren ordez erabil daitekeen aukerako balioa, wattetan."
+        }
+      }
+    },
+    "run_cycle": {
+      "name": "Exekutatu karga-zikloa",
+      "description": "Etxetresnaren ziklo aktibo bat abiarazten du, zehaztutako iraupenez.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        },
+        "duration": {
+          "name": "Iraupena",
+          "description": "Zikloaren iraupena segundotan."
+        }
+      }
+    },
+    "set_sim_speed": {
+      "name": "Ezarri simulazio-abiadura",
+      "description": "Klimatizazio birtualaren eredu termikorako simulazio-abiaduraren biderkatzailea doitzen du.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        },
+        "speed": {
+          "name": "Abiadura-biderkatzailea",
+          "description": "Simulazioaren azelerazio-biderkatzailea (adib. 1.0 = denbora erreala, 10.0 = 10x)."
+        }
+      }
+    },
+    "set_light": {
+      "name": "Ezarri argia",
+      "description": "Distira, kolorea edo kolore-tenperatura ezartzen du, piztuta edo itzalita dagoen aldatu gabe.",
+      "fields": {
+        "entity_id": {
+          "name": "Entitatearen IDa",
+          "description": "Aldatu beharreko entitateen izenak"
+        },
+        "brightness": {
+          "name": "Distira",
+          "description": "Distira-maila (0-255)."
+        },
+        "hs_color": {
+          "name": "Ñabardura/saturazio kolorea",
+          "description": "Kolorea [hue, saturation] formatuan."
+        },
+        "color_temp_kelvin": {
+          "name": "Kolore-tenperatura (Kelvin)",
+          "description": "Kolore-tenperatura, Kelvinetan."
+        },
+        "effect": {
+          "name": "Efektua",
+          "description": "Argi-efektuaren izena."
+        }
+      }
+    },
+    "set_battery_soc": {
+      "name": "Ezarri bateriaren karga-egoera",
+      "description": "Bateriaren SoC ehunekoa ezartzen du eguzki-inbertsorearen simulaziorako.",
+      "fields": {
+        "value": {
+          "name": "Bateriaren SoC (%)",
+          "description": "Bateriaren karga-egoeraren xede-ehunekoa (0-100%)."
+        },
+        "name": {
+          "name": "Simulazioaren izena",
+          "description": "Helburuko simulazioaren aukerako izena."
+        }
+      }
+    },
+    "set_solar_power": {
+      "name": "Ezarri eguzki-potentzia",
+      "description": "Eguzki-ekoizpena ezartzen du, wattetan, edo auto.",
+      "fields": {
+        "value": {
+          "name": "Eguzki-potentzia (W)",
+          "description": "Eguzki-ekoizpena wattetan, edo auto."
+        },
+        "name": {
+          "name": "Simulazioaren izena",
+          "description": "Helburuko simulazioaren aukerako izena."
+        }
+      }
+    }
+  }
+}

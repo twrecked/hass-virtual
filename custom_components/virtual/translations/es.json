@@ -1,0 +1,250 @@
+{
+  "title": "Dispositivos virtuales",
+  "config": {
+    "error": {
+      "group_name_used": "Ese nombre de grupo ya está en uso, prueba otro.",
+      "file_name_used": "Ese nombre de archivo ya está en uso, prueba otro."
+    },
+    "step": {
+      "user": {
+        "title": "Base de datos virtual",
+        "description": "Introduce el nombre del grupo y la ruta a un archivo que contenga los dispositivos virtuales. Si no existe, se creará uno vacío.",
+        "data": {
+          "group_name": "Grupo",
+          "file_name": "Archivo"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Editor de dispositivos virtuales",
+        "description": "Haz clic en el enlace siguiente para abrir el editor visual de dispositivos de **{group_name}** en una pestaña nueva:\n\n[**Abrir el editor de dispositivos virtuales**]({builder_url})\n\nArchivo de configuración: `{file_name}`\n\nCuando termines, haz clic en **Save & Return** en el editor y, después, en **Enviar** abajo para cerrar este diálogo.",
+        "data": {
+          "editor_url": "URL del editor"
+        }
+      }
+    }
+  },
+  "services": {
+    "turn_on": {
+      "name": "Encender",
+      "description": "Enciende un sensor binario.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "Duración opcional en segundos antes de restablecerse a apagado."
+        }
+      }
+    },
+    "turn_off": {
+      "name": "Apagar",
+      "description": "Apaga un sensor binario.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        }
+      }
+    },
+    "toggle": {
+      "name": "Alternar",
+      "description": "Alterna un sensor binario.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        }
+      }
+    },
+    "set": {
+      "name": "Establecer",
+      "description": "Establece el valor de un sensor.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        },
+        "value": {
+          "name": "Valor",
+          "description": "Valor que se asignará al estado."
+        }
+      }
+    },
+    "set_available": {
+      "name": "Establecer disponibilidad",
+      "description": "Establece la disponibilidad de una entidad.",
+      "fields": {
+        "value": {
+          "name": "Valor",
+          "description": "Si la entidad está disponible."
+        }
+      }
+    },
+    "move": {
+      "name": "Mover",
+      "description": "Mueve un rastreador de dispositivos a una nueva ubicación.",
+      "fields": {
+        "location": {
+          "name": "Ubicación",
+          "description": "Ubicación con nombre a la que mover el rastreador de dispositivos."
+        },
+        "gps": {
+          "name": "GPS",
+          "description": "Coordenadas a las que mover el rastreador de dispositivos."
+        },
+        "gps_accuracy": {
+          "name": "Precisión del GPS",
+          "description": "Precisión de las coordenadas GPS."
+        }
+      }
+    },
+    "set_current_temperature": {
+      "name": "Establecer temperatura actual",
+      "description": "Establece la temperatura ambiente actual de una entidad de climatización virtual.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades de climatización que se van a modificar"
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "La temperatura ambiente actual."
+        }
+      }
+    },
+    "set_image_url": {
+      "name": "Establecer URL de imagen",
+      "description": "Establece la URL de la imagen o la ruta de un archivo local para una cámara virtual.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        },
+        "image_url": {
+          "name": "URL de imagen",
+          "description": "URL o ruta de archivo local de la imagen instantánea de la cámara."
+        }
+      }
+    },
+    "set_stream_url": {
+      "name": "Establecer URL de transmisión",
+      "description": "Establece la URL de transmisión de una cámara virtual.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        },
+        "stream_url": {
+          "name": "URL de transmisión",
+          "description": "URL de transmisión HLS, RTSP o HTTP de la cámara."
+        }
+      }
+    },
+    "set_load": {
+      "name": "Establecer carga simulada",
+      "description": "Establece el estado de carga o la potencia consumida en el sensor de potencia de un electrodoméstico simulado.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        },
+        "state": {
+          "name": "Estado de carga",
+          "description": "Estado de funcionamiento del electrodoméstico (active, standby, off o auto)."
+        },
+        "power": {
+          "name": "Potencia",
+          "description": "Valor opcional de potencia en vatios que sustituye al calculado."
+        }
+      }
+    },
+    "run_cycle": {
+      "name": "Ejecutar ciclo de carga",
+      "description": "Activa un ciclo activo del electrodoméstico durante una duración especificada.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "Duración del ciclo en segundos."
+        }
+      }
+    },
+    "set_sim_speed": {
+      "name": "Establecer velocidad de simulación",
+      "description": "Ajusta el multiplicador de velocidad de simulación para el modelado térmico de climatización virtual.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        },
+        "speed": {
+          "name": "Multiplicador de velocidad",
+          "description": "Multiplicador de aceleración de la simulación (p. ej., 1.0 para tiempo real, 10.0 para 10x)."
+        }
+      }
+    },
+    "set_light": {
+      "name": "Establecer luz",
+      "description": "Establece el brillo, el color o la temperatura de color sin cambiar el estado de encendido/apagado.",
+      "fields": {
+        "entity_id": {
+          "name": "ID de entidad",
+          "description": "Nombre de las entidades que se van a modificar"
+        },
+        "brightness": {
+          "name": "Brillo",
+          "description": "Nivel de brillo (0-255)."
+        },
+        "hs_color": {
+          "name": "Color de tono/saturación",
+          "description": "Color como [hue, saturation]."
+        },
+        "color_temp_kelvin": {
+          "name": "Temperatura de color (Kelvin)",
+          "description": "Temperatura de color en Kelvin."
+        },
+        "effect": {
+          "name": "Efecto",
+          "description": "Nombre del efecto de luz."
+        }
+      }
+    },
+    "set_battery_soc": {
+      "name": "Establecer estado de carga de la batería",
+      "description": "Establece el porcentaje de SoC de la batería para la simulación del inversor solar.",
+      "fields": {
+        "value": {
+          "name": "SoC de la batería (%)",
+          "description": "Porcentaje objetivo del estado de carga de la batería (0-100%)."
+        },
+        "name": {
+          "name": "Nombre de la simulación",
+          "description": "Nombre opcional de la simulación de destino."
+        }
+      }
+    },
+    "set_solar_power": {
+      "name": "Establecer potencia solar",
+      "description": "Establece la producción solar en vatios, o auto.",
+      "fields": {
+        "value": {
+          "name": "Potencia solar (W)",
+          "description": "Producción solar en vatios, o auto."
+        },
+        "name": {
+          "name": "Nombre de la simulación",
+          "description": "Nombre opcional de la simulación de destino."
+        }
+      }
+    }
+  }
+}
