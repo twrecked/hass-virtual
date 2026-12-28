@@ -1,0 +1,250 @@
+{
+  "title": "Dispositivos virtuais",
+  "config": {
+    "error": {
+      "group_name_used": "Esse nome de grupo já está a ser usado; experimenta outro.",
+      "file_name_used": "Esse nome de ficheiro já está a ser usado; experimenta outro."
+    },
+    "step": {
+      "user": {
+        "title": "Base de dados virtual",
+        "description": "Introduz o nome do grupo e o caminho para um ficheiro com os dispositivos virtuais. Se não existir, é criado um vazio.",
+        "data": {
+          "group_name": "Grupo",
+          "file_name": "Ficheiro"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Editor de dispositivos virtuais",
+        "description": "Clica na ligação abaixo para abrir o editor visual de dispositivos de **{group_name}** num novo separador:\n\n[**Abrir o editor de dispositivos virtuais**]({builder_url})\n\nFicheiro de configuração: `{file_name}`\n\nQuando terminares, clica em **Save & Return** no editor e depois em **Submeter** abaixo para fechar esta caixa de diálogo.",
+        "data": {
+          "editor_url": "URL do editor"
+        }
+      }
+    }
+  },
+  "services": {
+    "turn_on": {
+      "name": "Ligar",
+      "description": "Liga um sensor binário.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        },
+        "duration": {
+          "name": "Duração",
+          "description": "Duração opcional, em segundos, antes de voltar a desligado."
+        }
+      }
+    },
+    "turn_off": {
+      "name": "Desligar",
+      "description": "Desliga um sensor binário.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        }
+      }
+    },
+    "toggle": {
+      "name": "Alternar",
+      "description": "Alterna um sensor binário.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        }
+      }
+    },
+    "set": {
+      "name": "Definir",
+      "description": "Define o valor de um sensor.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        },
+        "value": {
+          "name": "Valor",
+          "description": "Valor para o qual definir o estado."
+        }
+      }
+    },
+    "set_available": {
+      "name": "Definir a disponibilidade",
+      "description": "Define a disponibilidade de uma entidade.",
+      "fields": {
+        "value": {
+          "name": "Valor",
+          "description": "Se a entidade está disponível."
+        }
+      }
+    },
+    "move": {
+      "name": "Mover",
+      "description": "Move um rastreador de dispositivo para uma nova localização.",
+      "fields": {
+        "location": {
+          "name": "Localização",
+          "description": "Uma localização com nome para onde mover o rastreador de dispositivo."
+        },
+        "gps": {
+          "name": "GPS",
+          "description": "As coordenadas para onde mover o rastreador de dispositivo."
+        },
+        "gps_accuracy": {
+          "name": "Precisão do GPS",
+          "description": "Precisão das coordenadas GPS."
+        }
+      }
+    },
+    "set_current_temperature": {
+      "name": "Definir a temperatura atual",
+      "description": "Define a temperatura ambiente atual de uma entidade de climatização virtual.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades de climatização a definir"
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "A temperatura ambiente atual."
+        }
+      }
+    },
+    "set_image_url": {
+      "name": "Definir o URL da imagem",
+      "description": "Define o URL da imagem ou o caminho de um ficheiro local para uma câmara virtual.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        },
+        "image_url": {
+          "name": "URL da imagem",
+          "description": "URL ou caminho do ficheiro local da imagem instantânea da câmara."
+        }
+      }
+    },
+    "set_stream_url": {
+      "name": "Definir o URL da transmissão",
+      "description": "Define o URL da transmissão de uma câmara virtual.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        },
+        "stream_url": {
+          "name": "URL da transmissão",
+          "description": "URL da transmissão HLS, RTSP ou HTTP da câmara."
+        }
+      }
+    },
+    "set_load": {
+      "name": "Definir a carga simulada",
+      "description": "Define o estado de carga ou o consumo de energia de um sensor de potência de um eletrodoméstico simulado.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        },
+        "state": {
+          "name": "Estado da carga",
+          "description": "Estado de funcionamento do eletrodoméstico (active, standby, off ou auto)."
+        },
+        "power": {
+          "name": "Potência",
+          "description": "Substituição opcional da potência em watts."
+        }
+      }
+    },
+    "run_cycle": {
+      "name": "Executar um ciclo de carga",
+      "description": "Aciona um ciclo ativo do eletrodoméstico durante o tempo indicado.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        },
+        "duration": {
+          "name": "Duração",
+          "description": "Duração do ciclo em segundos."
+        }
+      }
+    },
+    "set_sim_speed": {
+      "name": "Definir a velocidade da simulação",
+      "description": "Ajusta o multiplicador de velocidade da simulação no modelo térmico da climatização virtual.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        },
+        "speed": {
+          "name": "Multiplicador de velocidade",
+          "description": "Multiplicador de aceleração da simulação (p. ex. 1.0 para tempo real, 10.0 para 10x)."
+        }
+      }
+    },
+    "set_light": {
+      "name": "Definir a luz",
+      "description": "Define o brilho, a cor ou a temperatura de cor sem alterar o estado ligado/desligado.",
+      "fields": {
+        "entity_id": {
+          "name": "ID da entidade",
+          "description": "Nome(s) das entidades a definir"
+        },
+        "brightness": {
+          "name": "Brilho",
+          "description": "Nível de brilho (0-255)."
+        },
+        "hs_color": {
+          "name": "Cor em tonalidade / saturação",
+          "description": "Cor como [tonalidade, saturação]."
+        },
+        "color_temp_kelvin": {
+          "name": "Temperatura de cor (Kelvin)",
+          "description": "Temperatura de cor em Kelvin."
+        },
+        "effect": {
+          "name": "Efeito",
+          "description": "Nome do efeito de luz."
+        }
+      }
+    },
+    "set_battery_soc": {
+      "name": "Definir o estado de carga da bateria",
+      "description": "Define a percentagem de SoC da bateria para a simulação do inversor solar.",
+      "fields": {
+        "value": {
+          "name": "SoC da bateria (%)",
+          "description": "Percentagem pretendida do estado de carga da bateria (0-100%)."
+        },
+        "name": {
+          "name": "Nome da simulação",
+          "description": "Nome opcional da simulação alvo."
+        }
+      }
+    },
+    "set_solar_power": {
+      "name": "Definir a potência solar",
+      "description": "Define a produção solar em watts, ou auto.",
+      "fields": {
+        "value": {
+          "name": "Potência solar (W)",
+          "description": "Produção solar em watts, ou auto."
+        },
+        "name": {
+          "name": "Nome da simulação",
+          "description": "Nome opcional da simulação alvo."
+        }
+      }
+    }
+  }
+}
